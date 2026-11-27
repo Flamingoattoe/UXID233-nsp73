@@ -145,86 +145,194 @@ const RiceSign = [
     },
 ];
 
-const riceAudio = new Audio();
+const zodiacSigns = [
+    { name: "Aries", symbol: "♈", riceId: 0 },
+    { name: "Taurus", symbol: "♉", riceId: 1 },
+    { name: "Gemini", symbol: "♊", riceId: 2 },
+    { name: "Cancer", symbol: "♋", riceId: 3 },
+    { name: "Leo", symbol: "♌", riceId: 4 },
+    { name: "Virgo", symbol: "♍", riceId: 5 },
+    { name: "Libra", symbol: "♎", riceId: 6 },
+    { name: "Scorpio", symbol: "♏", riceId: 7 },
+    { name: "Sagittarius", symbol: "♐", riceId: 8 },
+    { name: "Capricorn", symbol: "♑", riceId: 9 },
+    { name: "Aquarius", symbol: "♒", riceId: 10 },
+    { name: "Pisces", symbol: "♓", riceId: 11 }
+];
+
+const riceAudio = [];
+
+RiceSign.forEach((rice) => {
+    const audio = new Audio(rice.sound);
+    riceAudio.push(audio);
+});
 const enterSound = new Audio("sounds/star_enter.mp3");
+let currentRiceAudio = null;
 
-function stop_all_sounds() {
-    riceAudio.pause();
-    riceAudio.currentTime = 0;
-}
-
-function playRiceSound(soundPath) {
-    stop_all_sounds();
-    riceAudio.src = soundPath;
-    riceAudio.load();
-    riceAudio.play().then(() => {
-}
-)}
-
+const pauseAudioButton = document.querySelector("#pauseAudio");
+const showSignButton = document.querySelector("#ShowSign");
+const dobInput = document.querySelector("#DOB");
 const output = document.querySelector("#output");
-const riceName = document.querySelector("#name");
-const riceDate = document.querySelector("#date");
-const riceImage = document.querySelector("#image");
-const riceAudioElement = document.querySelector("#sound");
-const riceText = document.querySelector("#text");
+function stop_all_sounds() {
+
+    riceAudio.forEach((audio) => {
+        audio.pause();
+        audio.currentTime = 0;
+    });
+
+    currentRiceAudio = null;
+}
+
+function playRiceSound(riceId) {
+    stop_all_sounds();
+
+    currentRiceAudio = riceAudio[riceId];
+
+    if (currentRiceAudio) {
+        currentRiceAudio.currentTime = 0;
+        currentRiceAudio.loop = true;
+
+        if (pauseAudioButton) {
+            pauseAudioButton.hidden = false;
+            pauseAudioButton.textContent = "Pause Audio";
+        }
+
+        currentRiceAudio.play().catch((error) => {
+            console.error("Audio playback failed:", error);
+        });
+    }
+}
+
+if (pauseAudioButton) {
+    pauseAudioButton.addEventListener("click", () => {
+
+        if (!currentRiceAudio) {
+            return;
+        }
+
+        if (currentRiceAudio.paused) {
+            currentRiceAudio.play().then(() => {
+                pauseAudioButton.textContent = "Pause Audio";
+            }).catch((error) => {
+                console.error("Audio playback failed:", error);
+            });
+
+        } else {
+            currentRiceAudio.pause();
+            pauseAudioButton.textContent = "Resume Audio";
+        }
+    });
+}
 
 function findRiceSign(month, day) {
 
     for (let i = 0; i < RiceSign.length; i++) {
-        const sign = RiceSign[i];
-        const isStart =
-            month === sign.startMonth && day >= sign.startDay;
-        const isEnd =
-            month === sign.endMonth && day <= sign.endDay;
-        const isMiddle =
-            sign.startMonth < sign.endMonth
-                ? month > sign.startMonth && month < sign.endMonth
-                : month > sign.startMonth || month < sign.endMonth;
-        if (isStart || isEnd || isMiddle) {
-            return sign;
+
+        const rice = RiceSign[i];
+
+        if (rice.startMonth < rice.endMonth) {
+
+            if (
+                (month === rice.startMonth && day >= rice.startDay) ||
+                (month === rice.endMonth && day <= rice.endDay) ||
+                (month > rice.startMonth && month < rice.endMonth)
+            ) {
+                return rice;
+            }
+
+        } else {
+            if (
+                (month === rice.startMonth && day >= rice.startDay) ||
+                (month === rice.endMonth && day <= rice.endDay) ||
+                month > rice.startMonth ||
+                month < rice.endMonth
+            ) {
+                return rice;
+            }
         }
     }
     return null;
 }
 
 function displaySign(sign) {
+
+    if (!sign) {
+        return;
+    }
+    const riceName = document.querySelector("#name");
+    const riceDate = document.querySelector("#date");
+    const riceImage = document.querySelector("#image");
+    const riceText = document.querySelector("#text");
+
     riceName.textContent = sign.name;
     riceDate.textContent = sign.date;
     riceText.textContent = sign.text;
     riceImage.src = sign.image;
     riceImage.alt = sign.name;
-    playRiceSound(sign.sound);
+    riceImage.hidden = false;
+    output.hidden = false;
+    playRiceSound(sign.id);
 }
 
-//https://www.youtube.com/watch?v=DABVLJjnVUs//
-const button = document.querySelector("#ShowSign");
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        enterSound.currentTime = 0;
-        enterSound.play();
-        event.preventDefault();
-        button.click();
+function resetResults() {
+    stop_all_sounds();
+    output.hidden = true;
+
+    const riceImage = document.querySelector("#image");
+    riceImage.hidden = true;
+    
+    if (pauseAudioButton) {
+        pauseAudioButton.hidden = true;
+        pauseAudioButton.textContent = "Pause Audio";
+    }
+}
+
+showSignButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    resetResults();
+    if (!dobInput.value) {
+        alert("Please enter your date of birth.");
+        return;
+    }
+
+    enterSound.currentTime = 0;
+    enterSound.play().catch((error) => {
+        console.error("Enter sound playback failed:", error);
+    });
+
+    const birthday = new Date(dobInput.value);
+    const month = birthday.getMonth() + 1;
+    const day = birthday.getDate();
+    const result = findRiceSign(month, day);
+    if (result) {
+        displaySign(result);
+        console.log("Your rice type is:", result.name);
+    } else {
+        alert("Unable to find your rice type.");
     }
 });
 
-button.addEventListener("click", (event) => {
-    enterSound.currentTime = 0;
-    enterSound.play();
-    event.preventDefault();
-    const birthDate = document.querySelector("#DOB").value;
-
-    if (!birthDate) {
-        alert("Please enter your birthday!");
-        return;
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        showSignButton.click();
     }
-    const [year, month, day] = birthDate.split("-").map(Number);
-    const result = findRiceSign(month, day);
+});
 
-    if (result) {
-        displaySign(result);
-        console.log("Rice Type:", result.name);
-        console.log("Rice Image:", result.image);
-        console.log("Rice Sound:", result.sound);
-        console.log("Rice Text:", result.text);
-    }
+const zodiacGrid = document.querySelector("#zodiacGrid");
+zodiacSigns.forEach((zodiac) => {
+    const button = document.createElement("button");
+    button.classList.add("zodiac-button");
+    button.type = "button";
+    button.innerHTML = `
+        <span class="zodiac-symbol">${zodiac.symbol}</span>
+        <span class="zodiac-name">${zodiac.name}</span>
+    `;
+
+    button.addEventListener("click", () => {
+        resetResults();
+        displaySign(RiceSign[zodiac.riceId]);
+    });
+
+    zodiacGrid.appendChild(button);
 });

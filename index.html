@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+<nav>
+    <ul>
+        <li>
+            <a href="index.html" class="current-page">Home</a>
+        </li>
+
+        <li>
+            <a href="help.html">Help</a>
+        </li>
+    </ul>
+</nav>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>What Type of Rice Are You?</title>
@@ -18,18 +29,26 @@
         <!--https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date-->
         <label for="DOB">Date of Birth:</label>
         <input type="date" id="DOB">
-
         <button id="ShowSign">Show My Rice</button>
+
         <audio id="enter" src="sounds/star_enter.mp3">
         </audio>
 
+        <button id="pauseAudio" type="button" hidden></button>
+
+        <section class="zodiac-section">
+            <h2>Explore the Zodiac Signs</h2>
+                <p>Select a zodiac sign to discover your rice type!</p>
+            <div id="zodiacGrid" class="zodiac-grid"></div>
+        </section>
+        
         <section id="output"></section>
 
         <h2 id="name"></h2>
         <p id="date"></p>
         <p id="text"></p>
 
-        <img id="image" src="" alt="">
+        <img id="image" src="" alt="" hidden>
     </main>
     <script src="main.js"></script>
 

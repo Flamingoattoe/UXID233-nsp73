@@ -1,9 +1,9 @@
+
 * {
     box-sizing: border-box;
 }
 
 :root {
-    /* AI generated color palette */
     --color-background: rgb(23, 23, 45);
     --color-card-background: rgb(41, 41, 68);
     --color-text: rgb(218, 170, 66);
@@ -13,6 +13,7 @@
     --color-border: rgb(98, 88, 121);
     --font-heading: 'Cinzel', serif;
     --font-body: 'Poppins', sans-serif;
+    --content-width: 850px;
 }
 
 body {
@@ -20,76 +21,227 @@ body {
     color: var(--color-text);
     font-family: var(--font-body);
     text-align: center;
+    line-height: 1.7;
+    margin: 0;
+    padding: 0 20px;
 }
 
-h1{
+h1 {
     font-family: var(--font-heading);
     color: var(--color-text);
-    font-size: 3.25rem;
-
-    /* Buit-in assistive technology support for text decoration */
-    text-decoration: underline;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 2px;
-
+    font-size: 3rem;
     text-align: center;
-    border: 3px solid var(--color-border);
-} 
-
-h2{
-    font-family: var(--font-heading);
-    color: var(--color-text);
-    font-size: 2.5rem;
-    text-align: center;
-} 
-
-h3{
-    font-family: var(--font-heading);
-    color: var(--color-text);
-    font-size: 1.5rem;
-    text-align: center;
+    margin: 35px auto 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--color-border);
+    max-width: var(--content-width);
 }
 
-button {
+h2 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    font-size: 1.35rem;
+}
+
+p {
+    color: var(--color-accent);
+    font-size: 1rem;
+}
+
+nav {
+    max-width: var(--content-width);
+    margin: 0 auto 35px;
+    padding: 12px 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    color: var(--color-accent);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 4px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--color-text);
+}
+
+nav a:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 5px;
+}
+
+main {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+section {
+    margin: 30px auto;
+}
+
+.help-card {
+    background-color: var(--color-card-background);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 25px 35px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+button,
+.button-link {
+    display: inline-block;
     background-color: var(--color-text);
     color: var(--color-background);
-    font-size: 1.25rem;
-    text-align: center;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 25px;
 }
 
-button:hover {
+button:hover,
+.button-link:hover {
     background-color: var(--color-hover);
+}
+
+button:focus-visible,
+.button-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+.zodiac-section {
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 30px auto;
+}
+
+.zodiac-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 120px;
+    padding: 15px;
+
+    background-color: var(--color-card-background);
+    color: var(--color-text);
+
+    border: 2px solid var(--color-border);
+    border-radius: 10px;
+
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.zodiac-button:hover {
+    background-color: var(--color-border);
+    transform: translateY(-4px);
+}
+
+.zodiac-button:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+.zodiac-symbol {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.zodiac-name {
+    font-family: var(--font-heading);
+    font-size: 1rem;
 }
 
 input {
     background-color: var(--color-card-background);
     color: var(--color-text-input);
     border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-family: var(--font-body);
     font-size: 1rem;
+    padding: 10px;
     text-align: center;
 }
 
-label{
+#pauseAudio {
+    margin: 15px auto;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/*How to hide "Pause Audio" button*/
+#pauseAudio[hidden] {
+    display: none !important;
+}
+
+label {
     font-family: var(--font-body);
     color: var(--color-text);
     margin-bottom: 10px;
     display: block;
-    text-decoration: underline;
-    text-underline-offset: 3px;
     font-size: 1rem;
-    text-align: center;
-}
-
-p {
-    color: var(--color-accent);
-    font-size: 1rem;
-    text-align: center;
 }
 
 #text {
     font-family: var(--font-body);
     color: var(--color-accent);
-    font-size: .8rem;
+    font-size: 0.8rem;
     text-align: center;
     margin-top: 10px;
+}
+
+#image {
+    display: block;
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+    object-position: center;
+    margin: 25px auto;
+}
+
+#image[hidden] {
+    display: none !important;
+}
+
+footer {
+    max-width: var(--content-width);
+    margin: 30px auto 0;
+    padding: 20px;
+    border-top: 1px solid var(--color-border);
 }
