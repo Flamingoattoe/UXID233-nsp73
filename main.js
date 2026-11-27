@@ -164,8 +164,13 @@ const riceAudio = [];
 
 RiceSign.forEach((rice) => {
     const audio = new Audio(rice.sound);
+
+    /*How to lower audio*/
+    audio.volume = 0.3;
+    
     riceAudio.push(audio);
 });
+
 const enterSound = new Audio("sounds/star_enter.mp3");
 let currentRiceAudio = null;
 
@@ -272,6 +277,12 @@ function displaySign(sign) {
     riceImage.hidden = false;
     output.hidden = false;
     playRiceSound(sign.id);
+    
+    /*How to have a jump to the results after the date has been entered or button pressed*/
+    output.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+});
 }
 
 function resetResults() {
@@ -280,7 +291,7 @@ function resetResults() {
 
     const riceImage = document.querySelector("#image");
     riceImage.hidden = true;
-    
+
     if (pauseAudioButton) {
         pauseAudioButton.hidden = true;
         pauseAudioButton.textContent = "Pause Audio";
