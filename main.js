@@ -7,7 +7,7 @@ const RiceSign = [
         startDay: 21,
         endMonth: 4,
         endDay: 19,
-        image: "images/long grain rice.jpg",
+        image: "images/long_grain_rice.jpg",
         sound: "sounds/long_grain_rice.mp3",
         text: "Long grain rice has a lower starch content than short grain rice, which gives it a fluffier texture when cooked. It is often used in pilafs and other dishes where a lighter, more separate grain is desired."
     },
@@ -19,7 +19,7 @@ const RiceSign = [
         startDay: 20,
         endMonth: 5,
         endDay: 20,
-        image: "images/medium grain rice.jpg",
+        image: "images/medium_grain_rice.jpg",
         sound: "sounds/medium_grain_rice.mp3",
         text: "Medium grain rice has a moderate starch content, which gives it a balanced texture when cooked. It is often used in a variety of dishes and is a good all-around choice."
     },
@@ -31,7 +31,7 @@ const RiceSign = [
         startDay: 21,
         endMonth: 6,
         endDay: 20,
-        image: "images/basmati rice.jpg",
+        image: "images/basmati_rice.jpg",
         sound: "sounds/basmati_rice.mp3",
         text: "Basmati rice is a long-grain rice variety commonly used in Indian and Pakistani cuisine. It has a distinctive aroma and a light, fluffy texture when cooked. Basmati rice is known for its ability to remain separate and not clump together, making it ideal for biryanis, pilafs, and other aromatic dishes."
     },
@@ -43,7 +43,7 @@ const RiceSign = [
         startDay: 21,
         endMonth: 7,
         endDay: 22,
-        image: "images/sushi rice.jpg",
+        image: "images/sushi_rice.jpg",
         sound: "sounds/sushi_rice.mp3",
         text: "Sushi rice, also known as shari or sumeshi, is a short-grain rice used in Japanese cuisine. It is typically seasoned with a mixture of vinegar, sugar, and salt, giving it a slightly sweet and tangy flavor. Sushi rice is sticky and holds together well, making it ideal for forming sushi rolls and nigiri. It is an essential component of sushi dishes and is often paired with fresh fish, vegetables, and other ingredients to create a variety of sushi options."
     },
@@ -55,7 +55,7 @@ const RiceSign = [
         startDay: 23,
         endMonth: 8,
         endDay: 22,
-        image: "images/wild rice.jpg",
+        image: "images/wild_rice.jpg",
         sound: "sounds/wild_rice.mp3",
         text: "Wild rice is a type of grass seed that is native to North America. It has a distinctive nutty flavor and a chewy texture when cooked. Wild rice is often used in pilafs, salads, and as a side dish, and is known for its high protein and fiber content."
     },
@@ -67,7 +67,7 @@ const RiceSign = [
         startDay: 23,
         endMonth: 9,
         endDay: 22,
-        image: "images/mochi rice.jpg",
+        image: "images/mochi_rice.jpg",
         sound: "sounds/mochi_rice.mp3",
         text: "Mochi rice is a short-grain rice variety commonly used in Japanese cuisine. It has a high starch content, which gives it a sticky texture when cooked. Mochi rice is often used in the preparation of mochi, a traditional Japanese dessert."
     },
@@ -79,7 +79,7 @@ const RiceSign = [
         startDay: 23,
         endMonth: 10,
         endDay: 22,
-        image: "images/brown rice.jpg",
+        image: "images/brown_rice.jpg",
         sound: "sounds/brown_rice.mp3",
         text: "Brown rice is a whole grain rice that has been milled to remove the bran and germ, but still retains the endosperm. It has a nuttier flavor and chewier texture than white rice, and is higher in fiber, vitamins, and minerals."
     },
@@ -91,7 +91,7 @@ const RiceSign = [
         startDay: 23,
         endMonth: 11,
         endDay: 21,
-        image: "images/red rice.jpg",
+        image: "images/red_rice.jpg",
         sound: "sounds/red_rice.mp3",
         text: "Red rice is a variety of rice that has a reddish color when cooked. It has a distinct, earthy flavor and a chewy texture when cooked. Red rice is often used in pilafs and as a side dish, and is known for its high protein and fiber content."
     },
@@ -103,7 +103,7 @@ const RiceSign = [
         startDay: 22,
         endMonth: 12,
         endDay: 21,
-        image: "images/black rice.jpg",
+        image: "images/black_rice.jpg",
         sound: "sounds/black_rice.mp3",
         text: "Black rice is a variety of rice that has a dark purple color when cooked. It has a nuttier flavor and a chewier texture than white rice, and is higher in antioxidants and fiber."
     },
@@ -115,7 +115,7 @@ const RiceSign = [
         startDay: 22,
         endMonth: 1,
         endDay: 19,
-        image: "images/sticky rice.jpg",
+        image: "images/sticky_rice.jpg",
         sound: "sounds/sticky_rice.mp3",
         text: "Sticky rice is a variety of rice that has a high starch content, which gives it a sticky texture when cooked. It is commonly used in Southeast Asian cuisine, particularly in dishes like Thai sticky rice and Vietnamese bánh chưng."
     },
@@ -127,7 +127,7 @@ const RiceSign = [
         startDay: 20,
         endMonth: 2,
         endDay: 18,
-        image: "images/short grain rice.jpg",
+        image: "images/short_grain_rice.jpg",
         sound: "sounds/short_grain_rice.mp3",
         text: "Short grain rice has a higher starch content than long grain rice, which gives it a softer texture when cooked. It is often used in risotto and other creamy dishes."
     },
@@ -139,7 +139,7 @@ const RiceSign = [
         startDay: 19,
         endMonth: 3,
         endDay: 20,
-        image: "images/jasmine rice.jpg",
+        image: "images/jasmine_rice.jpg",
         sound: "sounds/jasmine_rice.mp3",
         text: "Jasmine rice is a long-grain rice variety that is popular in Thai and Vietnamese cuisine. It has a fragrant aroma and a light, fluffy texture when cooked."
     },
