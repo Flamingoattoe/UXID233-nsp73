@@ -145,6 +145,7 @@ const RiceSign = [
     },
 ];
 
+/*AI generated code to add zodiac signs and their corresponding rice types as an array*/
 const zodiacSigns = [
     { name: "Aries", symbol: "♈", riceId: 0 },
     { name: "Taurus", symbol: "♉", riceId: 1 },
@@ -324,12 +325,13 @@ showSignButton.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && event.target.matches("button")) {
         event.preventDefault();
-        showSignButton.click();
+        event.target.click();
     }
 });
 
+/*How to combine prevous code with new code to allow for an "enter" key press on the tabbed zodiac buttons*/
 const zodiacGrid = document.querySelector("#zodiacGrid");
 zodiacSigns.forEach((zodiac) => {
     const button = document.createElement("button");
